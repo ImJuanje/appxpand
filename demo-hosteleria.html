@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HosteleriaAppXpand · Demo</title>
+<style>
+:root{--fondo:#1b1613;--panel:#26201c;--linea:#43372f;--texto:#f3e9d8;--suave:#b9aa96;--oro:#d9a441;--vino:#9c3b45;--ok:#5f9a6e;--mal:#c8584e;--tinta:#1b1613;--serif:'Iowan Old Style','Palatino Linotype',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}
+a{color:var(--oro)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.8rem,8vw,5.4rem)}h2{font-size:clamp(1.9rem,4.5vw,2.8rem)}h3{font-size:1.2rem}
+section{max-width:1040px;margin:auto;padding:3.5rem 5vw}
+.suave{color:var(--suave);font-size:.9rem}
+.demo-bar{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.6rem 5vw;background:#100c0a;border-bottom:1px solid var(--linea)}
+.demo-bar a{margin-left:auto;font-size:.9rem}
+button,.boton{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:var(--oro);color:var(--tinta);border:1px solid var(--oro);border-radius:8px;padding:.6rem 1.1rem;font:700 .95rem system-ui,sans-serif;cursor:pointer;text-decoration:none}
+button:hover,.boton:hover{filter:brightness(1.08)}
+button.sec,.boton.sec{background:transparent;color:var(--texto);border-color:var(--linea)}
+button.sec.on,.chips button.on{background:var(--oro);color:var(--tinta);border-color:var(--oro)}
+button.peq{padding:.3rem .7rem;font-size:.82rem}
+button.mal{background:var(--mal);border-color:var(--mal);color:#fff}
+input,select,textarea{width:100%;background:var(--fondo);color:var(--texto);border:1px solid var(--linea);border-radius:8px;padding:.7rem;font:inherit;margin-top:.3rem;color-scheme:dark}
+label{display:block;margin:0 0 1rem;font-size:.9rem;font-weight:500}
+label.casilla{display:flex;gap:.6rem;font-weight:400}.casilla input{width:auto;margin-top:.25rem;accent-color:var(--oro)}
+.caja{background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:1.4rem}
+.fila{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1.2rem}
+.chips button{background:var(--fondo);color:var(--texto);border-color:var(--linea)}
+/* web */
+header.cab{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;align-items:center;padding:1rem 5vw;border-bottom:1px solid var(--linea)}
+header.cab strong{font:700 1.5rem var(--serif)}
+header.cab nav{display:flex;gap:1.3rem;overflow-x:auto}header.cab nav a{color:var(--texto);text-decoration:none}
+.portada{padding-top:5rem;padding-bottom:4rem}
+.portada p{font-size:1.2rem;color:var(--suave);max-width:38ch;margin:0 0 2rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem}
+.cinta{background:var(--vino);text-align:center;padding:.8rem 1rem;font:700 1.15rem var(--serif)}
+.menu{display:grid;gap:2.5rem 4rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.plato{display:flex;align-items:baseline;gap:.6rem;padding:.55rem 0}
+.plato small{display:block;color:var(--suave)}
+.plato i{flex:1;border-bottom:2px dotted var(--linea);min-width:20px}
+.plato.agotado{opacity:.45}.plato.agotado b{text-decoration:line-through}
+.plato .tag{font-size:.72rem;color:var(--mal);border:1px solid var(--mal);border-radius:99px;padding:0 .5rem}
+.pr{font:700 1.2rem var(--serif);white-space:nowrap}
+/* mapa */
+.mapa{width:100%;height:auto;background:var(--fondo);border:1px solid var(--linea);border-radius:12px}
+.zona{fill:none;stroke:var(--linea);stroke-dasharray:5 4}.zl{fill:var(--suave);font-size:11px}
+.mesa rect{fill:var(--panel);stroke:var(--oro);stroke-width:1.5}.mesa text{fill:var(--texto);font-size:12px;font-weight:700}.mesa .cp{font-size:9px;font-weight:400;fill:var(--suave)}
+.mesa{cursor:pointer}.mesa.no{cursor:not-allowed}.mesa.no rect{fill:#2e2622;stroke:var(--linea)}.mesa.no text{fill:var(--suave)}
+.mesa.sel rect{fill:var(--oro)}.mesa.sel text{fill:var(--tinta)}.mesa.ocu rect{fill:#4a2428;stroke:var(--mal)}
+#ok:not(:empty){margin-top:1rem;padding:1rem;border-radius:10px;background:#1f3326;border:1px solid var(--ok)}
+#ok.err{background:#3a1f1d;border-color:var(--mal)}
+.estrellas{color:var(--oro);letter-spacing:.1em}
+.flotante{position:fixed;right:1rem;bottom:1rem;z-index:8}
+/* panel */
+.pestanas{display:flex;gap:.5rem;margin-bottom:1.2rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.2rem}
+.stats div{background:var(--panel);border:1px solid var(--linea);border-radius:10px;padding:.8rem;text-align:center}
+.stats b{display:block;font:700 1.8rem var(--serif);color:var(--oro)}
+.res{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--linea)}
+.est{font-size:.75rem;font-weight:700;border-radius:99px;padding:.1rem .6rem;border:1px solid}
+.e-conf{color:var(--oro)}.e-lleg{color:var(--ok)}.e-nosh,.e-canc{color:var(--mal)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<div class="demo-bar">
+  <button data-ver="web">Web del local</button><button class="sec" data-ver="panel">Panel del local</button>
+  <a href="index.html#herramientas">Volver a AppXpand</a>
+</div>
+
+<div id="web">
+<header class="cab"><strong id="nombre"></strong>
+<nav><a href="#carta">Carta</a><a href="#reservar">Reservar</a><a href="#resenas">Opiniones</a><a href="#contacto">Contacto</a></nav></header>
+<section class="portada"><h1 id="lema"></h1><p>Reserva tu mesa en un minuto, elige dónde sentarte y mira la carta desde el móvil.</p>
+<div class="acciones"><a class="boton" href="#reservar">Reservar mesa</a><a class="boton sec" href="#carta">Ver la carta</a></div></section>
+<div class="cinta" id="cinta"></div>
+
+<section id="carta"><h2>Carta</h2><p class="suave">Los platos agotados se marcan desde el panel del local y se ven aquí al momento.</p><div class="menu" id="menu"></div></section>
+
+<section id="reservar"><h2>Reserva tu mesa</h2>
+<form class="caja" id="reserva" novalidate>
+  <strong>1. Cuándo</strong>
+  <div class="chips" id="dias"></div>
+  <div class="chips" id="turnos"></div>
+  <div class="chips" id="horas"></div>
+  <label style="max-width:200px">Comensales<select id="pax"></select></label>
+  <strong>2. Elige tu mesa</strong>
+  <p class="suave" id="ayuda"></p>
+  <svg id="mapa" class="mapa" viewBox="0 0 600 290" role="group" aria-label="Plano de mesas"></svg>
+  <p></p><strong>3. Tus datos</strong>
+  <div class="fila" style="margin-top:.6rem"><label>Nombre<input id="nom" autocomplete="name"></label><label>Teléfono<input id="tel" type="tel" autocomplete="tel"></label></div>
+  <label>Observaciones<textarea id="obs" rows="2" placeholder="Alergias, trona, cumpleaños…"></textarea></label>
+  <label class="casilla"><input type="checkbox" id="rgpd"><span>Acepto la política de privacidad y las condiciones de reserva.</span></label>
+  <button class="grande" type="submit">Reservar mesa</button>
+  <div id="ok" role="status"></div>
+</form></section>
+
+<section id="resenas"><h2>Opiniones</h2><p class="suave">Opiniones de ejemplo para la demo.</p><div class="fila" id="lista-resenas"></div></section>
+
+<section id="contacto"><h2>Contacto</h2><div class="fila"><div><p id="dir"></p><p id="horario"></p><p><a id="tlf"></a></p></div>
+<div class="caja"><h3>¿Lo quieres en tu bar o restaurante?</h3><p>Lo configuramos con tu carta, tus mesas y tu horario. Reservas, carta digital y panel del local, listos para usar.</p><a class="boton" href="index.html#contacto">Hablar con AppXpand</a></div></div></section>
+</div>
+
+<div id="panel" hidden><section>
+<h2>Panel del local</h2>
+<div class="pestanas"><button data-t="dia">Reservas</button><button class="sec" data-t="mapa">Sala</button><button class="sec" data-t="carta">Carta</button></div>
+<div id="vista"></div></section></div>
+
+<a class="boton flotante" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+/* ===== Configuración de la plantilla: se cambia por cliente ===== */
+const NEG={nombre:'Casa Ejemplo',lema:'Cocina de siempre, mesa para ti',cinta:'Menú del día de lunes a viernes · 13 €',
+  dir:'Calle Mayor 1 · 02000 Tu pueblo',horario:'Bar 7:00 a 24:00 · Cocina 13:00-16:00 y 20:30-23:30',tel:'900 000 000',wa:'34900000000'};
+const TURNOS={comida:['13:00','13:30','14:00','14:30','15:00'],cena:['20:30','21:00','21:30','22:00']};
+const MESAS=[[1,'S1','salon',30,40,2],[2,'S2','salon',130,40,2],[3,'S3','salon',230,40,4],[4,'S4','salon',30,120,4],[5,'S5','salon',150,120,4],[6,'S6','salon',270,120,6],[7,'S7','salon',30,200,8],[8,'S8','salon',170,200,10],[9,'S9','salon',300,200,4],[10,'B1','bar',440,40,2],[11,'B2','bar',510,40,2],[12,'B3','bar',440,120,2],[13,'B4','bar',510,120,2]]
+  .map(([id,n,z,x,y,cap])=>({id,n,z,x,y,cap,min:Math.ceil(cap/2)}));
+const ZONAS={salon:{n:'Salón',x:10,y:10,w:400,h:270},bar:{n:'Bar',x:420,y:10,w:170,h:270}};
+const CARTA=[
+ {c:'Para compartir',p:[['Croquetas caseras','Jamón ibérico, 8 unidades',9],['Queso manchego curado','Con membrillo y nueces',11],['Ensaladilla de la casa','Con ventresca y pimiento asado',8]]},
+ {c:'Platos principales',p:[['Cordero asado','Al horno de leña con patatas',19],['Merluza a la plancha','Con verduritas salteadas',17],['Carrillera al vino tinto','Con puré de patata',16]]},
+ {c:'Postres y bebidas',p:[['Flan de huevo','Casero',4.5],['Tarta de queso','Con mermelada de frutos rojos',5.5],['Caña y tapa','Selección del día',2.5]]}
+].map(g=>({c:g.c,p:g.p.map(([n,d,pr])=>({n,d,pr,ok:true}))}));
+const RESENAS=[['Marta G.',5,'Cordero buenísimo y trato cercano. Reservamos desde el móvil sin llamar.'],['Pedro L.',4,'Buen ambiente para comer en grupo. Sitio amplio y servicio rápido.'],['Lucía R.',5,'Perfecto para la comida familiar del domingo. Volveremos.']];
+/* ===== Estado ===== */
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const D=o=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmt=s=>new Date(s+'T12:00').toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ES={conf:'Confirmada',lleg:'Llegó',nosh:'No vino',canc:'Cancelada'};
+let nid=3;
+const R=[{id:1,d:D(0),t:'comida',h:'14:00',n:4,m:[3],nom:'Familia Ortiz',tel:'600111222',e:'conf'},{id:2,d:D(0),t:'comida',h:'14:30',n:6,m:[6],nom:'Comida de empresa',tel:'600333444',e:'conf'},{id:3,d:D(1),t:'cena',h:'21:00',n:2,m:[1],nom:'Ana y Sergio',tel:'600555666',e:'conf'}];
+const B={d:D(0),t:'comida',h:'14:00',n:2,m:null},P={d:D(0),t:'comida',tab:'dia'};
+const ocupadas=(d,t)=>new Set(R.filter(r=>r.d==d&&r.t==t&&r.e!='canc').flatMap(r=>r.m));
+const tn=id=>MESAS.find(t=>t.id==id)?.n||'-';
+/* ===== Mapa de mesas ===== */
+function mapa(el,busy,fn){
+  let s='';for(const k in ZONAS){const z=ZONAS[k];s+=`<rect class="zona" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10"/><text class="zl" x="${z.x+8}" y="${z.y+16}">${z.n}</text>`}
+  for(const t of MESAS){const w=Math.min(120,36+t.cap*8),c=fn(t,busy.has(t.id));
+    s+=`<g class="mesa ${c}" data-id="${t.id}" transform="translate(${t.x},${t.y})" ${c.includes('no')?'aria-disabled="true"':'tabindex="0" role="button"'} aria-label="Mesa ${t.n}, ${t.min} a ${t.cap} personas"><rect width="${w}" height="40" rx="8"/><text x="${w/2}" y="17" text-anchor="middle">${t.n}</text><text class="cp" x="${w/2}" y="31" text-anchor="middle">${t.min}-${t.cap} pax</text></g>`}
+  el.innerHTML=s}
+/* ===== Web ===== */
+function pintaWeb(){
+  $('#nombre').textContent=NEG.nombre;$('#lema').textContent=NEG.lema;$('#cinta').textContent=NEG.cinta;
+  $('#dir').textContent=NEG.dir;$('#horario').textContent=NEG.horario;$('#tlf').textContent=NEG.tel;$('#tlf').href='tel:+'+NEG.wa;$('#wa').href='https://wa.me/'+NEG.wa;
+  document.title=NEG.nombre+' · Reserva tu mesa';
+  $('#lista-resenas').innerHTML=RESENAS.map(([n,e,t])=>`<div class="caja"><div class="estrellas" aria-label="${e} de 5">${'★'.repeat(e)}${'☆'.repeat(5-e)}</div><p>${esc(t)}</p><span class="suave">${esc(n)}</span></div>`).join('');
+  $('#pax').innerHTML=[...Array(10)].map((_,i)=>`<option value="${i+1}">${i+1} ${i?'personas':'persona'}</option>`).join('');$('#pax').value=B.n;
+  pintaCarta();pintaReserva()}
+function pintaCarta(){
+  $('#menu').innerHTML=CARTA.map(g=>`<div><h3>${g.c}</h3>${g.p.map(p=>`<div class="plato${p.ok?'':' agotado'}"><div><b>${esc(p.n)}</b>${p.ok?'':' <span class="tag">Agotado</span>'}<small>${esc(p.d)}</small></div><i></i><span class="pr">${p.pr.toFixed(2).replace('.',',')} €</span></div>`).join('')}</div>`).join('')}
+function pintaReserva(){
+  $('#dias').innerHTML=[0,1,2,3,4,5,6].map(o=>`<button type="button" class="${D(o)==B.d?'on':''}" data-d="${D(o)}">${o?fmt(D(o)):'Hoy'}</button>`).join('');
+  $('#turnos').innerHTML=Object.keys(TURNOS).map(t=>`<button type="button" class="${t==B.t?'on':''}" data-t="${t}">${t=='comida'?'Comida':'Cena'}</button>`).join('');
+  $('#horas').innerHTML=TURNOS[B.t].map(h=>`<button type="button" class="${h==B.h?'on':''}" data-h="${h}">${h}</button>`).join('');
+  $('#ayuda').textContent=B.n>10?'Para grupos de más de 10 personas, llámanos y lo preparamos.':`Mesas libres para ${B.n} ${B.n==1?'persona':'personas'}. Las apagadas no están disponibles.`;
+  mapa($('#mapa'),ocupadas(B.d,B.t),(t,oc)=>oc||B.n<t.min||B.n>t.cap?'no':B.m==t.id?'sel':'')}
+$('#dias').onclick=e=>{const b=e.target.closest('[data-d]');if(b){B.d=b.dataset.d;B.m=null;pintaReserva()}};
+$('#turnos').onclick=e=>{const b=e.target.closest('[data-t]');if(b){B.t=b.dataset.t;B.h=TURNOS[B.t][1];B.m=null;pintaReserva()}};
+$('#horas').onclick=e=>{const b=e.target.closest('[data-h]');if(b){B.h=b.dataset.h;pintaReserva()}};
+$('#pax').onchange=e=>{B.n=+e.target.value;B.m=null;pintaReserva()};
+function elegir(e){const g=e.target.closest('.mesa');if(!g||g.classList.contains('no'))return;B.m=+g.dataset.id;pintaReserva()}
+$('#mapa').onclick=elegir;$('#mapa').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();elegir(e)}};
+$('#reserva').onsubmit=e=>{e.preventDefault();const ok=$('#ok');let err='';
+  if(B.n>10)err='Para grupos de más de 10 personas, llámanos.';
+  else if(!B.m)err='Elige una mesa en el plano.';
+  else if(!$('#nom').value.trim())err='Escribe tu nombre.';
+  else if($('#tel').value.replace(/\D/g,'').length<9)err='Escribe un teléfono de 9 cifras.';
+  else if(!$('#rgpd').checked)err='Acepta la política de privacidad para reservar.';
+  ok.className=err?'err':'';if(err){ok.textContent=err;return}
+  R.push({id:++nid,d:B.d,t:B.t,h:B.h,n:B.n,m:[B.m],nom:$('#nom').value.trim(),tel:$('#tel').value.trim(),e:'conf'});
+  ok.textContent=`Reserva confirmada: ${fmt(B.d)} a las ${B.h}, ${B.n} ${B.n==1?'persona':'personas'}, mesa ${tn(B.m)}. En un local real recibirías un email con el enlace para ver o cancelar tu reserva.`;
+  B.m=null;pintaReserva();pintaPanel()};
+/* ===== Panel del local ===== */
+function pintaPanel(){
+  document.querySelectorAll('[data-t]').forEach(b=>{if(b.closest('.pestanas'))b.classList.toggle('sec',b.dataset.t!=P.tab)});
+  const v=$('#vista'),del=R.filter(r=>r.d==P.d&&r.t==P.t&&r.e!='canc');
+  const filtros=`<div class="fila" style="max-width:520px"><label>Día<select id="pd">${[0,1,2,3,4,5,6].map(o=>`<option value="${D(o)}" ${D(o)==P.d?'selected':''}>${o?fmt(D(o)):'Hoy'}</option>`).join('')}</select></label><label>Turno<select id="pt"><option value="comida" ${P.t=='comida'?'selected':''}>Comida</option><option value="cena" ${P.t=='cena'?'selected':''}>Cena</option></select></label></div>`;
+  if(P.tab=='carta'){v.innerHTML=`<p class="suave">Marca un plato como agotado y se actualiza en la carta de la web.</p>`+CARTA.map((g,gi)=>`<div class="caja" style="margin-bottom:1rem"><h3>${g.c}</h3>${g.p.map((p,pi)=>`<div class="res"><span>${esc(p.n)}</span><button class="peq ${p.ok?'sec':'mal'}" data-g="${gi}" data-p="${pi}">${p.ok?'Marcar agotado':'Agotado · volver a poner'}</button></div>`).join('')}</div>`).join('');return}
+  if(P.tab=='mapa'){v.innerHTML=filtros+`<svg id="mapaP" class="mapa" viewBox="0 0 600 290" role="img" aria-label="Plano de la sala"></svg><p class="suave">En rojo, las mesas reservadas en ese turno.</p>`;
+    mapa($('#mapaP'),ocupadas(P.d,P.t),(t,oc)=>oc?'ocu no':'no');ligaFiltros();return}
+  const com=del.reduce((a,r)=>a+r.n,0),aforo=MESAS.reduce((a,t)=>a+t.cap,0);
+  v.innerHTML=filtros+`<div class="stats"><div><b>${del.length}</b>reservas</div><div><b>${com}</b>comensales</div><div><b>${Math.round(com/aforo*100)}%</b>del aforo</div></div>`+
+   (R.filter(r=>r.d==P.d&&r.t==P.t).sort((a,b)=>a.h.localeCompare(b.h)).map(r=>`<div class="res"><div><b>${r.h} · ${esc(r.nom)}</b><br><span class="suave">${r.n} pers. · mesa ${r.m.map(tn).join(', ')} · ${esc(r.tel)}</span></div><div><span class="est e-${r.e}">${ES[r.e]}</span> ${r.e=='conf'?`<button class="peq sec" data-a="lleg" data-id="${r.id}">Llegó</button> <button class="peq sec" data-a="nosh" data-id="${r.id}">No vino</button> <button class="peq mal" data-a="canc" data-id="${r.id}">Cancelar</button>`:''}</div></div>`).join('')||'<p class="suave">No hay reservas en este turno. Haz una desde la web y aparecerá aquí.</p>');
+  ligaFiltros()}
+function ligaFiltros(){const d=$('#pd'),t=$('#pt');if(d)d.onchange=()=>{P.d=d.value;pintaPanel()};if(t)t.onchange=()=>{P.t=t.value;pintaPanel()}}
+$('#vista').onclick=e=>{const a=e.target.closest('[data-a]'),p=e.target.closest('[data-g]');
+  if(a){R.find(r=>r.id==a.dataset.id).e=a.dataset.a;pintaPanel();pintaReserva()}
+  if(p){const it=CARTA[p.dataset.g].p[p.dataset.p];it.ok=!it.ok;pintaPanel();pintaCarta()}};
+document.querySelector('.pestanas').onclick=e=>{const b=e.target.closest('[data-t]');if(b){P.tab=b.dataset.t;pintaPanel()}};
+/* ===== Cambio Web / Panel ===== */
+document.querySelector('.demo-bar').onclick=e=>{const b=e.target.closest('[data-ver]');if(!b)return;
+  $('#web').hidden=b.dataset.ver!='web';$('#panel').hidden=b.dataset.ver!='panel';$('#wa').hidden=b.dataset.ver!='web';
+  document.querySelectorAll('[data-ver]').forEach(x=>x.classList.toggle('sec',x!=b));pintaPanel();scrollTo(0,0)};
+pintaWeb();pintaPanel();
+</script></body></html>
